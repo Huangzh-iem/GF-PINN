@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.build_check/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Generated experiment artifacts
+outputs/
+results/
+runs/
+*.log
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz

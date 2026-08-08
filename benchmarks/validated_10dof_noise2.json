@@ -1,0 +1,17 @@
+{
+  "date": "2026-08-08",
+  "device": "cpu",
+  "seed": 2026,
+  "epochs": 500,
+  "warmup_epochs": 150,
+  "noise_ratio": 0.02,
+  "metrics": {
+    "displacement_r2": 0.9951650837,
+    "absolute_acceleration_r2": 0.9585544876,
+    "mass_mare_percent": 1.4336437988,
+    "stiffness_mare_percent": 1.0419268750,
+    "first_three_modal_mare_percent": 0.0892673992
+  },
+  "accuracy_pass": true,
+  "command": "python -m gfpinn.examples.train_10dof --epochs 500 --warmup-epochs 150 --noise 0.02 --strict"
+}
