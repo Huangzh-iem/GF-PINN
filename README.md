@@ -100,6 +100,6 @@ The public trainer requires `ground_acceleration` explicitly. Total mass and mod
 - Graph parameters remain frozen during response warm-up, then use a smaller learning rate.
 - Training on GPU may show small nondeterministic differences across hardware and PyTorch versions.
 
-## Citation
+## Spectral-graph initializer and modal decoder
 
-Replace this section with the final GF-PINN/STPIGL paper citation and add a `CITATION.cff` file before a public release.
+The [V5 implementation](SCHM_V5_Method_Reproduction_20261208/README.md) uses sensitivity features for parameter initialization and a causal modal decoder for response reconstruction. Its response adaptation and full-dynamics refinement are independent.

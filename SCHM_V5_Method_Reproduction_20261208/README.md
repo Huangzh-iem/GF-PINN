@@ -1,8 +1,9 @@
-# SCHM V5 方法代码
+# GF-PINN V5
 
-- `dynamics.py` 装配剪切结构的质量、刚度与阻尼矩阵，用 FOH 求解全动力学响应，并提供因果 Fourier-FNN 模态卷积。
-- `spectral_graph.py` 从稀疏多事件加速度构造频带特征和敏感度关系，用图网络输出物性初值与结构嵌入。
-- `run_v5.py` 训练图网络与 Fourier-FNN，执行在线响应适配、独立参数精化和全动力学回放。
-- `run_ucla.py` 读取 UCLA 三场地震的实测记录，计算观测层和留出层的重构结果，比较冻结迁移与目标条件化。
-- `run_protocols.py` 检查质量与阻尼参数化，计算噪声、布点和传感器数量对结果的影响。
-- `uncertainty.py` 执行线性高斯不确定性示例，计算边际区间宽度和覆盖率。
+The V5 workflow estimates structural parameters from sparse absolute-acceleration measurements under known ground motion. A spectral graph network supplies the initial parameters and structural embedding. A causal Fourier decoder reconstructs the response, while a separate full-dynamics solver refines the physical parameters.
+
+- `dynamics.py` implements shear-building coordinates, a first-order-hold solver, and the modal decoder.
+- `spectral_graph.py` constructs frequency-band features and sensitivity-weighted graph relations.
+- `run_v5.py` trains the estimator and decoder, adapts the response, and evaluates independent parameter refinement. `--ground-dir` points to the prescribed 0.02 s acceleration records in SI units (`G00`, `G01`, `G02`, `G03`, `G05`, `G06`, `G08`, and `G12`, stored as NumPy arrays).
+- `run_ucla.py` evaluates sparse reconstruction and event transfer. `--data-dir` points to `Node_Map_and_Prior.csv` and the three preprocessed event archives.
+- `run_protocols.py` evaluates observation noise, sensor placement, and parameter coordinates. `uncertainty.py` implements the linear-Gaussian interval calculation.
